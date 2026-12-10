@@ -1,11 +1,17 @@
+
 class Solution {
     public boolean checkPerfectNumber(int num) {
-        int s =0;
-        for(int i =1;i<num;i++){
-            if(num%i==0){
-                s+=i;
+        if(num <= 1) return false;
+
+        int s = 1;
+
+        for(int i = 2; i <= Math.sqrt(num); i++) {
+            if(num % i == 0) {
+                s += i;
+                if(i != num/i)
+                    s += num/i;
             }
         }
-        return s==num;
+        return s == num;
     }
 }
