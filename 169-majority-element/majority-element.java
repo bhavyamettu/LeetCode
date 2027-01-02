@@ -1,15 +1,18 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        HashMap<Integer, Integer> map = new HashMap<>();
+        int ele = 0;
+        int count =0;
         for(int i =0;i<nums.length;i++){
-            map.put(nums[i],map.getOrDefault(nums[i],0)+1);
-        }
-        for(int i : map.keySet()){
-            if(map.get(i)>nums.length/2){
-                return i;
+            if(count ==0){
+                ele = nums[i];
+            }
 
+            if(ele == nums[i]){
+                count++;
+            }else{
+                count--;
             }
         }
-        return -1;
+        return ele;
     }
 }
